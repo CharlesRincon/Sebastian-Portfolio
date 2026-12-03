@@ -1,3 +1,6 @@
+import { motion } from "framer-motion";
+import { ease } from "./motion";
+
 const socials = [
     { name: "GitHub", href: "https://github.com/CharlesRincon" },
     { name: "LinkedIn", href: "https://www.linkedin.com/in/juan-sebastian-rincón-claros-a30186277/" },
@@ -20,9 +23,17 @@ export default function Footer() {
 
                 <a
                     href="mailto:sebastianrn646@gmail.com"
-                    className="break-all text-[clamp(22px,3vw,34px)] font-medium text-ink underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent-300"
+                    className="relative inline-block break-all pb-1.5 text-[clamp(22px,3vw,34px)] font-medium text-ink hover:text-accent-300"
                 >
                     sebastianrn646@gmail.com
+                    {/* Red underline drawn left to right the first time it scrolls into view. */}
+                    <motion.span
+                        aria-hidden="true"
+                        initial={{ scaleX: 0 }}
+                        whileInView={{ scaleX: 1, transition: { duration: 0.9, delay: 0.2, ease } }}
+                        viewport={{ once: true }}
+                        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent"
+                    />
                 </a>
 
                 <div className="mt-[clamp(56px,8vw,96px)] flex flex-wrap gap-6 border-t border-accent-700 pt-5 text-sm text-accent-300">

@@ -1,5 +1,7 @@
 import { current } from "../data/projects";
+import { motion } from "framer-motion";
 import { ArrowIcon } from "./ui";
+import { ease, inView } from "./motion";
 
 export default function Now() {
     return (
@@ -17,15 +19,20 @@ export default function Now() {
                     </a>
                 </div>
 
-                <a
+                {/* Tilts into its resting 1.5deg angle on scroll; straightens on hover. */}
+                <motion.a
                     href={current.link}
                     target="_blank"
                     rel="noopener noreferrer"
                     tabIndex={-1}
-                    className="block rotate-[1.5deg] overflow-hidden rounded-md shadow-[0_20px_60px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:scale-[1.01] hover:rotate-0"
+                    initial={{ opacity: 0, y: 32, rotate: -4 }}
+                    whileInView={{ opacity: 1, y: 0, rotate: 1.5, transition: { duration: 0.9, ease } }}
+                    whileHover={{ rotate: 0, scale: 1.01, transition: { duration: 0.3 } }}
+                    viewport={inView}
+                    className="block overflow-hidden rounded-md shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
                 >
                     <img src={current.image} alt={current.alt} loading="lazy" decoding="async" className="block aspect-[16/10] w-full object-cover" />
-                </a>
+                </motion.a>
             </div>
         </section>
     );

@@ -1,3 +1,6 @@
+import { motion } from "framer-motion";
+import { fadeUp, inView } from "./motion";
+
 // Small pieces shared by the portfolio sections.
 
 export function SectionTitle({ children, className = "" }) {
@@ -32,9 +35,10 @@ export function ExternalLink({ href, children, className = "" }) {
     );
 }
 
-// Screenshot that links to the project, with a red ring on hover.
+// Screenshot that links to the project: fades up once when scrolled into view, red ring on hover.
 export function Shot({ href, src, alt, aspect = "aspect-[16/10]" }) {
     return (
+        <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={inView}>
         <a
             href={href}
             target="_blank"
@@ -44,5 +48,6 @@ export function Shot({ href, src, alt, aspect = "aspect-[16/10]" }) {
         >
             <img src={src} alt={alt} loading="lazy" decoding="async" className={`block w-full object-cover ${aspect}`} />
         </a>
+        </motion.div>
     );
 }

@@ -6,10 +6,11 @@ export default function Apps() {
         <section id="web" className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,48px)] py-28">
             <SectionTitle className="mb-8">Web &amp; apps</SectionTitle>
 
-            {apps.map((app) => (
+            {/* Every other project puts its screenshot on the right (desktop only) so the list doesn't read as a template. */}
+            {apps.map((app, i) => (
                 <article
                     key={app.title}
-                    className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-x-14 gap-y-6"
+                    className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-x-14 gap-y-6 not-first:mt-24 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}
                 >
                     <Shot href={app.link} src={app.image} alt={app.alt} />
                     <div>

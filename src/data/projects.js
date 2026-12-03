@@ -3,6 +3,7 @@ import crowdFighter from "../assets/images/CrowdFighter.jpg";
 import zombieHospital from "../assets/images/ZombieHospital.jpg";
 import coralium from "../assets/images/Coralium.jpg";
 import bookingPlatform from "../assets/images/BookingPlatform.jpg";
+import sismos3d from "../assets/images/Sismos3D.jpg";
 
 // The first game is shown as the featured, full-width one.
 export const games = [
@@ -58,6 +59,16 @@ export const apps = [
         alt: "Booking Platform: a demo barbershop page with services and opening hours",
         link: "https://reservas-demo.expo.app",
         linkLabel: "Try the live demo",
+    },
+    {
+        title: "Sismos 3D",
+        category: "Interactive web",
+        meta: "2026 · three.js, TypeScript, GLSL",
+        description: "A 3D globe of the world's earthquakes, fed live by the USGS. Markers are sized and colored by magnitude, ripples run in a GPU shader, and a timeline replays the whole period in 20 seconds, smooth even with 10,000 quakes. Filters by time and magnitude, and touch-friendly picking on mobile.",
+        image: sismos3d,
+        alt: "Sismos 3D: a dark globe with earthquake markers over Europe and Africa, filters and a list of the strongest quakes",
+        link: "https://charlesrincon.github.io/sismos-3d/",
+        linkLabel: "Open the live globe",
     },
 ];
 

@@ -1,0 +1,26 @@
+import { apps } from "../data/projects";
+import { ExternalLink, SectionTitle, Shot } from "./ui";
+
+export default function Apps() {
+    return (
+        <section id="web" className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,48px)] py-28">
+            <SectionTitle className="mb-8">Web &amp; apps</SectionTitle>
+
+            {apps.map((app) => (
+                <article
+                    key={app.title}
+                    className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-x-14 gap-y-6"
+                >
+                    <Shot href={app.link} src={app.image} alt={app.alt} />
+                    <div>
+                        <span className="tag">{app.category}</span>
+                        <h3 className="mt-3 mb-1 text-[clamp(26px,3vw,34px)] tracking-[-0.02em]">{app.title}</h3>
+                        <p className="mt-0 mb-3.5 text-sm text-neutral-500">{app.meta}</p>
+                        <p className="mt-0 mb-4 text-base leading-[1.65] text-neutral-300 text-pretty">{app.description}</p>
+                        <ExternalLink href={app.link}>{app.linkLabel}</ExternalLink>
+                    </div>
+                </article>
+            ))}
+        </section>
+    );
+}

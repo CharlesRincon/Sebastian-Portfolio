@@ -1,65 +1,38 @@
+const socials = [
+    { name: "GitHub", href: "https://github.com/CharlesRincon" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/juan-sebastian-rincón-claros-a30186277/" },
+    { name: "itch.io", href: "https://charlesrincon.itch.io" },
+];
+
 export default function Footer() {
     return (
-        <footer className="border-t border-neutral-800 bg-[#090909]">
-            <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12 2xl:max-w-[1500px]">
+        <footer id="contact" className="border-t-[3px] border-accent bg-accent-800 text-ink">
+            <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,48px)] pt-[clamp(64px,10vw,128px)] pb-10">
+                <h2 className="mt-0 mb-7 text-[clamp(44px,7vw,96px)] leading-[0.95] tracking-[-0.04em]">
+                    Got a project
+                    <br />
+                    in mind?
+                </h2>
 
-                <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+                <p className="mt-0 mb-5 max-w-[520px] text-[clamp(17px,1.6vw,20px)] leading-normal text-accent-200">
+                    A game, an app or a website. Tell me about it.
+                </p>
 
-                    {/* Identity */}
-                    <div>
-                        <div className="flex items-center gap-3">
-                            <span className="flex h-8 w-8 items-center justify-center border border-neutral-800 font-mono text-[11px] tracking-[0.1em] text-neutral-300 transition-colors duration-300 hover:border-[#E53935] hover:text-[#E53935]">
-                                SR
-                            </span>
+                <a
+                    href="mailto:sebastianrn646@gmail.com"
+                    className="break-all text-[clamp(22px,3vw,34px)] font-medium text-ink underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent-300"
+                >
+                    sebastianrn646@gmail.com
+                </a>
 
-                            <span className="font-medium text-neutral-300">
-                                Sebastian Rincón
-                            </span>
-                        </div>
-
-                        <p className="mt-3 font-mono text-[11px] tracking-[0.15em] text-neutral-500">
-                            © 2026 / ALL RIGHTS RESERVED
-                        </p>
-                    </div>
-
-                    {/* Role */}
-                    <div className="lg:text-center">
-                        <p className="font-mono text-[11px] tracking-[0.2em] text-neutral-500">
-                            MULTIMEDIA ENGINEER
-                        </p>
-
-                        <p className="mt-1 font-mono text-[11px] tracking-[0.2em] text-neutral-500">
-                            / SOFTWARE DEVELOPER
-                        </p>
-                    </div>
-
-                    {/* Social links */}
-                    <div className="flex items-center gap-6">
-
-                        <a
-                            href="https://github.com/CharlesRincon"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex items-center gap-2 text-sm text-neutral-500 transition-colors duration-300 hover:text-white"
-                        >
-                            <span className="h-1.5 w-1.5 rounded-full bg-neutral-800 transition-colors duration-300 group-hover:bg-[#E53935]" />
-                            GitHub
+                <div className="mt-[clamp(56px,8vw,96px)] flex flex-wrap gap-6 border-t border-accent-700 pt-5 text-sm text-accent-300">
+                    {socials.map((social) => (
+                        <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer" className="text-accent-300 hover:text-ink">
+                            {social.name}
                         </a>
-
-                        <a
-                            href="https://www.linkedin.com/in/juan-sebastian-rincón-claros-a30186277/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex items-center gap-2 text-sm text-neutral-500 transition-colors duration-300 hover:text-white"
-                        >
-                            <span className="h-1.5 w-1.5 rounded-full bg-neutral-800 transition-colors duration-300 group-hover:bg-[#E53935]" />
-                            LinkedIn
-                        </a>
-
-                    </div>
-
+                    ))}
+                    <span className="ml-auto">Colombia, 2026</span>
                 </div>
-
             </div>
         </footer>
     );

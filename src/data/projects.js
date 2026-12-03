@@ -4,64 +4,65 @@ import zombieHospital from "../assets/images/ZombieHospital.jpg";
 import coralium from "../assets/images/Coralium.jpg";
 import bookingPlatform from "../assets/images/BookingPlatform.jpg";
 
-const projects = [
+// The first game is shown as the featured, full-width one.
+export const games = [
     {
-        id: 1,
-        number: "01",
         title: "MushroomMania",
-        category: "2D PLATFORMER",
-        year: "2026",
-        description: "2D platformer developed as a two-person team, where I was responsible for all programming while my teammate created the art. Implemented the player controller, melee combat, ability-based progression (double jump) and an in-game map system. Released as a WebGL build.",
-        technologies: ["Unity", "C#", "WebGL"],
+        category: "2D platformer",
+        meta: "2026 · Unity, C#, WebGL",
+        description: "A platformer I made with a friend. They drew everything; I wrote all the code. You run, fight up close, unlock a double jump, and can pull up a map mid-level.",
         image: mushroomMania,
+        alt: "MushroomMania gameplay: a squirrel on floating grass platforms in a forest",
         link: "https://charlesrincon.itch.io/mushroommania",
+        linkLabel: "Play it in your browser",
     },
     {
-        id: 2,
-        number: "02",
         title: "CrowdFighter",
-        category: "BEAT 'EM UP",
-        year: "2026",
-        description: "Pixel-art beat 'em up set in urban back alleys. Built the real-time combat system, enemy AI and health management, focusing on responsive controls and readable feedback. Released as a WebGL build.",
-        technologies: ["Unity", "C#", "WebGL"],
+        category: "Beat 'em up",
+        meta: "2026 · Unity, C#",
+        description: "Pixel-art brawling in back alleys. I built the combat, enemy AI and health system, and spent most of my time making hits land and read clearly.",
         image: crowdFighter,
+        alt: "CrowdFighter gameplay: a pixel-art cat fighting rats in an alley",
         link: "https://charlesrincon.itch.io/crowdfighter",
+        linkLabel: "Play on itch.io",
     },
     {
-        id: 3,
-        number: "03",
         title: "Zombie Hospital",
-        category: "FPS / SURVIVAL HORROR",
-        year: "2026",
-        description: "First-person survival horror shooter set in an abandoned hospital. Implemented shooting and ammo management, zombie AI and an objective-driven progression system, with lighting designed to build tension. Released as a WebGL build.",
-        technologies: ["Unity", "C#", "WebGL"],
+        category: "FPS / survival horror",
+        meta: "2026 · Unity, C#",
+        description: "A first-person shooter set in an abandoned hospital. Limited ammo, zombie AI, objectives to work through, and lighting tuned to keep you uneasy.",
         image: zombieHospital,
+        alt: "Zombie Hospital gameplay: a zombie in a dark hospital corridor",
         link: "https://charlesrincon.itch.io/zombie-hospital",
-    },
-    {
-        id: 4,
-        number: "04",
-        title: "Coralium",
-        category: "2.5D ADVENTURE",
-        year: "IN DEVELOPMENT",
-        description: "2.5D underwater adventure by Tamarillo Games, upcoming on Steam. Players guide a magical coral polyp that restores reefs and learns abilities from other fish. I contribute as a programmer within the development team, working across the game's systems.",
-        technologies: ["Unity", "C#"],
-        image: coralium,
-        link: "https://store.steampowered.com/app/2896770/Coralium/",
-        linkLabel: "VIEW ON STEAM",
-    },
-    {
-        id: 5,
-        number: "05",
-        title: "Booking Platform",
-        category: "WEB & MOBILE APP",
-        year: "2026",
-        description: "Multi-tenant appointment booking platform for barbershops, salons and clinics, built as a single Android, iOS and web app. Each business gets its own branding, services, schedules and rules without code changes, with data isolated per business through PostgreSQL row-level security.",
-        technologies: ["React Native", "Expo", "TypeScript", "Supabase"],
-        image: bookingPlatform,
-        link: "https://reservas-demo.expo.app",
-        linkLabel: "TRY THE LIVE DEMO",
+        linkLabel: "Play on itch.io",
     },
 ];
 
-export default projects;
+export const current = {
+    title: "Coralium",
+    meta: "2.5D adventure · Tamarillo Games · Unity, C#",
+    description: "An underwater game coming to Steam. You play a small coral polyp that brings reefs back to life and picks up abilities from other fish. I'm one of the programmers on the team.",
+    image: coralium,
+    alt: "Coralium gameplay: a small coral polyp on an underwater reef",
+    link: "https://store.steampowered.com/app/2896770/Coralium/",
+    linkLabel: "Wishlist on Steam",
+};
+
+export const apps = [
+    {
+        title: "Booking Platform",
+        category: "Web & mobile app",
+        meta: "2026 · React Native, Expo, TypeScript, Supabase",
+        description: "An appointment app for barbershops, salons and clinics. One codebase runs on Android, iOS and the web. Each business sets its own branding, services and hours without touching code, and Postgres row-level security keeps their data apart.",
+        image: bookingPlatform,
+        alt: "Booking Platform: a demo barbershop page with services and opening hours",
+        link: "https://reservas-demo.expo.app",
+        linkLabel: "Try the live demo",
+    },
+];
+
+export const stack = [
+    { label: "Games", items: ["Unity", "C#", "Photon Fusion", "Vuforia", "WebGL"] },
+    { label: "Web & apps", items: ["React", "React Native", "three.js", "JavaScript", "TypeScript", "Supabase", "Tailwind CSS", "HTML & CSS"] },
+    { label: "Workflow", items: ["Git", "GitHub", "Vite", "Expo"] },
+];

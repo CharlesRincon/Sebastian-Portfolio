@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useLang } from "../i18n";
 import { fadeUp, inView } from "./motion";
 
 // Small pieces shared by the portfolio sections.
@@ -21,6 +22,7 @@ export function ArrowIcon() {
 }
 
 export function ExternalLink({ href, children, className = "" }) {
+    const { t } = useLang();
     return (
         <a
             href={href}
@@ -30,7 +32,7 @@ export function ExternalLink({ href, children, className = "" }) {
         >
             {children}
             <ArrowIcon />
-            <span className="sr-only">(opens in a new tab)</span>
+            <span className="sr-only">{t({ en: "(opens in a new tab)", es: "(se abre en una pestaña nueva)" })}</span>
         </a>
     );
 }

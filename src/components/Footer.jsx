@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useLang } from "../i18n";
 import { ease } from "./motion";
 
 const socials = [
@@ -8,17 +9,16 @@ const socials = [
 ];
 
 export default function Footer() {
+    const { lang, t } = useLang();
     return (
         <footer id="contact" className="border-t-[3px] border-accent bg-accent-800 text-ink">
             <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,48px)] pt-[clamp(64px,10vw,128px)] pb-10">
                 <h2 className="mt-0 mb-7 text-[clamp(44px,7vw,96px)] leading-[0.95] tracking-[-0.04em]">
-                    Got a project
-                    <br />
-                    in mind?
+                    {lang === "es" ? <>¿Tienes un proyecto<br />en mente?</> : <>Got a project<br />in mind?</>}
                 </h2>
 
                 <p className="mt-0 mb-5 max-w-[520px] text-[clamp(17px,1.6vw,20px)] leading-normal text-accent-200">
-                    A game, an app or a website. Tell me about it.
+                    {t({ en: "A game, an app or a website. Tell me about it.", es: "Un juego, una app o un sitio web. Cuéntame." })}
                 </p>
 
                 <a
